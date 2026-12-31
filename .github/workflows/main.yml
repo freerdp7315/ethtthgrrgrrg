@@ -43,9 +43,7 @@ jobs:
           powercfg -change -monitor-timeout-ac 1
           powercfg -change -monitor-timeout-dc 1
 
-          New-LocalUser -Name "runneradmin" -Password $securePass -AccountNeverExpires
           Add-LocalGroupMember -Group "Remote Desktop Users" -Member "runneradmin"
-
           New-LocalUser -Name "RDP" -Password $securePass -AccountNeverExpires
           Add-LocalGroupMember -Group "Administrators" -Member "RDP"
           Add-LocalGroupMember -Group "Remote Desktop Users" -Member "RDP"
