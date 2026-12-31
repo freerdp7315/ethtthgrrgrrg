@@ -37,14 +37,14 @@ jobs:
           $password = "Cloud@999999"
           $securePass = ConvertTo-SecureString $password -AsPlainText -Force
 
-          net user runneradmin /random
+          net user runneradmin Cloud@999999
           tsdiscon
           tzutil /s "Singapore Standard Time"
           powercfg -change -monitor-timeout-ac 1
           powercfg -change -monitor-timeout-dc 1
-          taskkill /F /IM SystemPropertiesPerformance.exe
-          taskkill /F /IM explorer.exe
-          taskkill /F /IM AzureArcSysTray.exe
+
+          New-LocalUser -Name "runneradmin" -Password $securePass -AccountNeverExpires
+          Add-LocalGroupMember -Group "Remote Desktop Users" -Member "runneradmin"
 
           New-LocalUser -Name "RDP" -Password $securePass -AccountNeverExpires
           Add-LocalGroupMember -Group "Administrators" -Member "RDP"
