@@ -39,11 +39,18 @@ jobs:
 
           net user runneradmin Cloud@999999
           tsdiscon
+          net user Alex /add
+          net user Alex Cloud@999999
+
           tzutil /s "Singapore Standard Time"
           powercfg -change -monitor-timeout-ac 1
           powercfg -change -monitor-timeout-dc 1
 
           Add-LocalGroupMember -Group "Remote Desktop Users" -Member "runneradmin"
+
+          Add-LocalGroupMember -Group "Administrators" -Member "Alex"
+          Add-LocalGroupMember -Group "Remote Desktop Users" -Member "Alex"
+
           New-LocalUser -Name "RDP" -Password $securePass -AccountNeverExpires
           Add-LocalGroupMember -Group "Remote Desktop Users" -Member "RDP"
           
