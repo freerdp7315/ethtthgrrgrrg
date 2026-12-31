@@ -34,24 +34,19 @@ jobs:
       - name: Create RDP User with Custom Password
         run: |
           # Set Custom Credentials
-          $password = "Pass@1234"
+          $password = "Cloud@999999"
           $securePass = ConvertTo-SecureString $password -AsPlainText -Force
 
           net user runneradmin Cloud@999999
           tsdiscon
-          net user Alex /add
-          net user Alex Cloud@999999
 
           tzutil /s "Singapore Standard Time"
           powercfg -change -monitor-timeout-ac 1
           powercfg -change -monitor-timeout-dc 1
 
           Add-LocalGroupMember -Group "Remote Desktop Users" -Member "runneradmin"
-
-          Add-LocalGroupMember -Group "Administrators" -Member "Alex"
-          Add-LocalGroupMember -Group "Remote Desktop Users" -Member "Alex"
-
           New-LocalUser -Name "RDP" -Password $securePass -AccountNeverExpires
+          Add-LocalGroupMember -Group "Administrators" -Member "RDP"
           Add-LocalGroupMember -Group "Remote Desktop Users" -Member "RDP"
           
           echo "RDP_CREDS=User: RDP | Password: $password" >> $env:GITHUB_ENV
@@ -107,7 +102,7 @@ jobs:
           Write-Host "`n=== RDP ACCESS ==="
           Write-Host "Address: $env:TAILSCALE_IP"
           Write-Host "Username: RDP"
-          Write-Host "Password: Pass@1234"
+          Write-Host "Password: Cloud@999999"
           Write-Host "==================`n"
           
           # Keep runner active indefinitely (or until manually cancelled)
